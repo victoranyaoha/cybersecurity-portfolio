@@ -1,0 +1,15 @@
+﻿# Original evidence and archives
+project 4.zip
+evidence-private/
+
+# Original reports and working documents
+Anyaoha Victor Project 4 Report.docx
+Anyaoha Victor Project 4 Report.pdf
+OWASP_Juice_Shop_Findings_Matrix.xlsx
+
+# Original presentation
+OWASP_Juice_Shop_Assessment_Presentation.pptx
+
+# Temporary files
+*.tmp
+*.bak

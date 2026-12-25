@@ -1,0 +1,29 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# Secrets and environment files
+.env
+.env.*
+*.pem
+*.key
+secrets.*
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Project 2 generated reports and local data
+Project-2-NEON-Security-Scanner/instance/reports/
+Project-2-NEON-Security-Scanner/instance/*.db
+
+# Keep original Project 2 report private
+Project-2-NEON-Security-Scanner/report/

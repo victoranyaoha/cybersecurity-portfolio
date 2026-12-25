@@ -1,0 +1,283 @@
+
+/* General page settings */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Main webpage */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #0b1120;
+    color: #ffffff;
+    min-height: 100vh;
+}
+
+/* Main container */
+.container {
+    width: 90%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 30px 0;
+}
+
+/* Header */
+header {
+    text-align: center;
+    padding: 35px 20px;
+}
+
+header h1 {
+    font-size: 42px;
+    color: #38bdf8;
+    letter-spacing: 5px;
+}
+
+header p {
+    color: #cbd5e1;
+    margin-top: 10px;
+}
+
+/* Main sections */
+.scan-section,
+.results-section {
+    background-color: #172033;
+    padding: 30px;
+    margin-top: 25px;
+    border-radius: 12px;
+    border: 1px solid #334155;
+}
+
+/* Section headings */
+h2 {
+    color: #38bdf8;
+    margin-bottom: 15px;
+}
+
+/* Paragraphs */
+section p {
+    color: #cbd5e1;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+/* Form label */
+label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+/* Website input field */
+input[type="text"] {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #475569;
+    border-radius: 6px;
+    background-color: #0f172a;
+    color: #ffffff;
+    font-size: 16px;
+    margin-bottom: 18px;
+}
+
+/* Scan button */
+button {
+    background-color: #0284c7;
+    color: #ffffff;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* Button hover effect */
+button:hover {
+    background-color: #0369a1;
+}
+
+/* PDF report download section */
+.report-download-section {
+    background-color: #0f172a;
+    border: 1px solid #0284c7;
+    border-radius: 10px;
+    padding: 25px;
+    margin: 30px 0;
+    text-align: center;
+}
+
+.report-download-section h2 {
+    color: #38bdf8;
+    margin-bottom: 12px;
+}
+
+.report-download-section p {
+    color: #cbd5e1;
+    margin-bottom: 20px;
+}
+
+/* PDF download button */
+.download-button {
+    display: inline-block;
+    background-color: #0284c7;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 15px 25px;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    transition: background-color 0.2s ease;
+}
+
+/* PDF download button hover */
+.download-button:hover {
+    background-color: #0369a1;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    margin-top: 35px;
+    padding: 20px;
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+/* Security summary layout */
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 15px;
+    margin: 25px 0;
+}
+
+/* Summary cards */
+.summary-card {
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+    background-color: #0f172a;
+    border: 1px solid #334155;
+}
+
+.summary-card h3 {
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.summary-card p {
+    font-size: 30px;
+    font-weight: bold;
+    margin: 0;
+}
+
+/* Summary card colours */
+.pass-card h3 {
+    color: #22c55e;
+}
+
+.info-card h3 {
+    color: #38bdf8;
+}
+
+.warning-card h3 {
+    color: #facc15;
+}
+
+.fail-card h3 {
+    color: #ef4444;
+}
+
+.error-card h3 {
+    color: #94a3b8;
+}
+
+/* Individual finding cards */
+.finding-card {
+    background-color: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 20px;
+    margin-top: 15px;
+}
+
+.finding-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.finding-header h3 {
+    color: #38bdf8;
+    font-size: 17px;
+}
+
+/* Finding status labels */
+.status {
+    padding: 6px 12px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.status.pass {
+    background-color: #14532d;
+    color: #86efac;
+}
+
+.status.info {
+    background-color: #0c4a6e;
+    color: #7dd3fc;
+}
+
+.status.warning {
+    background-color: #713f12;
+    color: #fde047;
+}
+
+.status.fail {
+    background-color: #7f1d1d;
+    color: #fca5a5;
+}
+
+.status.error {
+    background-color: #334155;
+    color: #cbd5e1;
+}
+
+/* Finding text */
+.finding-card p {
+    margin-bottom: 10px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+/* Mobile screen adjustment */
+@media (max-width: 850px) {
+
+    .summary-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .summary-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .finding-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .download-button {
+        display: block;
+        text-align: center;
+    }
+
+}

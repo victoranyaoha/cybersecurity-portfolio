@@ -1,0 +1,13 @@
+﻿# Keep original reports private
+report/*
+!report/public/
+!report/public/**
+
+# Keep original screenshots private
+screenshots/*
+!screenshots/public/
+!screenshots/public/**
+
+# Exclude private working files
+Project-3-screenshots-review.zip
+redact_project3.py

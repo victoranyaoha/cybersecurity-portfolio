@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NEON - Security Scanner</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- NEON Header -->
+        <header>
+            <h1>NEON</h1>
+            <p>Automated Small Business Security Scanner</p>
+        </header>
+
+        <main>
+
+            <!-- Website Scanning Form -->
+            <section class="scan-section">
+
+                <h2>Website Security Assessment</h2>
+
+                <p>
+                    Enter your website address to assess its basic
+                    security configuration.
+                </p>
+
+                <form action="/scan" method="POST">
+
+                    <label for="target">Website Address</label>
+
+                    <input
+                        type="text"
+                        id="target"
+                        name="target"
+                        placeholder="example.com"
+                        value="{{ target if target else '' }}"
+                        required
+                    >
+
+                    <button type="submit">Scan Website</button>
+
+                </form>
+
+            </section>
+
+            <!-- Security Results -->
+            {% if findings is defined %}
+
+            <section class="results-section">
+
+                <h2>Security Assessment Results</h2>
+
+                <p>
+                    Website scanned:
+                    <strong>{{ target }}</strong>
+                </p>
+
+                <!-- Summary Cards -->
+                <div class="summary-grid">
+
+                    <!-- PASS -->
+                    <div class="summary-card pass-card">
+                        <h3>PASS</h3>
+                        <p>{{ summary.pass }}</p>
+                    </div>
+
+                    <!-- INFO -->
+                    <div class="summary-card info-card">
+                        <h3>INFO</h3>
+                        <p>{{ summary.info }}</p>
+                    </div>
+
+                    <!-- WARNING -->
+                    <div class="summary-card warning-card">
+                        <h3>WARNING</h3>
+                        <p>{{ summary.warning }}</p>
+                    </div>
+
+                    <!-- FAIL -->
+                    <div class="summary-card fail-card">
+                        <h3>FAIL</h3>
+                        <p>{{ summary.fail }}</p>
+                    </div>
+
+                    <!-- ERROR -->
+                    <div class="summary-card error-card">
+                        <h3>ERROR</h3>
+                        <p>{{ summary.error }}</p>
+                    </div>
+
+                </div>
+
+                <!-- PDF Security Assessment Report Download -->
+                {% if report_download_url %}
+
+                <div class="report-download-section">
+
+                    <h2>Download Security Assessment Report</h2>
+
+                    <p>
+                        Your PDF security assessment report has been
+                        generated successfully.
+                    </p>
+
+                    <a href="{{ report_download_url }}" class="download-button">
+                        Download PDF Security Assessment Report
+                    </a>
+
+                </div>
+
+                {% endif %}
+
+                <!-- Individual Findings -->
+                <h2>Detailed Security Findings</h2>
+
+                {% for finding in findings %}
+
+                <div class="finding-card">
+
+                    <div class="finding-header">
+
+                        <h3>{{ finding.title }}</h3>
+
+                        <span class="status {{ finding.status }}">
+                            {{ finding.status | upper }}
+                        </span>
+
+                    </div>
+
+                    <p>
+                        <strong>Assessment:</strong>
+                        {{ finding.check }}
+                    </p>
+
+                    <p>
+                        <strong>Severity:</strong>
+                        {{ finding.severity | upper }}
+                    </p>
+
+                    <p>
+                        {{ finding.details }}
+                    </p>
+
+                    {% if finding.evidence %}
+
+                    <p>
+                        <strong>Evidence:</strong>
+                        {{ finding.evidence }}
+                    </p>
+
+                    {% endif %}
+
+                    {% if finding.recommendation %}
+
+                    <p>
+                        <strong>Recommendation:</strong>
+                        {{ finding.recommendation }}
+                    </p>
+
+                    {% endif %}
+
+                </div>
+
+                {% endfor %}
+
+            </section>
+
+            {% endif %}
+
+        </main>
+
+        <!-- Footer -->
+        <footer>
+
+            <p>
+                NEON Security Scanner |
+                For authorised security assessments only
+            </p>
+
+        </footer>
+
+    </div>
+
+</body>
+
+</html>
